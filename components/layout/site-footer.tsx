@@ -21,14 +21,20 @@ function FooterHeading({ id, children }: { id?: string; children: React.ReactNod
   );
 }
 
-const linkClasses = "link-underline text-small";
+/*
+ * Below lg, links get 12px vertical padding so each tap target is about 45px tall
+ * (the underline stays under the text via bg-origin-content). Lists use -my-3 to
+ * cancel the outer padding, so headings keep their spacing.
+ */
+const tapClasses = "link-underline inline-block bg-origin-content py-3 lg:py-0";
+const linkClasses = `${tapClasses} text-small`;
 
 export function SiteFooter() {
   const { address } = contact;
 
   return (
     <footer className="border-t border-border bg-surface-sunk">
-      <Container className="pt-16 pb-10 lg:pt-24">
+      <Container className="pt-16 pb-10 md:pb-28 lg:pt-24">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-4 lg:pr-8">
@@ -60,7 +66,7 @@ export function SiteFooter() {
           {/* Explore */}
           <nav aria-labelledby="footer-explore" className="lg:col-span-2">
             <FooterHeading id="footer-explore">{ui.footer.quickLinks}</FooterHeading>
-            <ul className="space-y-3">
+            <ul className="-my-3 lg:my-0 lg:space-y-3">
               {ui.nav.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClasses}>
@@ -79,7 +85,7 @@ export function SiteFooter() {
           {/* Treatments */}
           <nav aria-labelledby="footer-services" className="lg:col-span-3">
             <FooterHeading id="footer-services">{ui.footer.services}</FooterHeading>
-            <ul className="space-y-3">
+            <ul className="-my-3 lg:my-0 lg:space-y-3">
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link href={`/services/${service.slug}`} className={linkClasses}>
@@ -101,7 +107,7 @@ export function SiteFooter() {
                 <br />
                 {address.country}
               </address>
-              <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-small">
+              <dl className="mt-2 -mb-3 grid grid-cols-[auto_1fr] items-baseline gap-x-4 text-small lg:mt-5 lg:mb-0 lg:gap-y-2">
                 <dt className="text-muted">{ui.footer.phone}</dt>
                 <dd>
                   <a href={phoneHref} className={`${linkClasses} tabular`}>
@@ -140,17 +146,17 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-6 border-t border-border pt-8 text-small text-muted lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-[60ch]">{legal.disclaimer}</p>
           <div className="flex flex-col gap-3 lg:items-end">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="-my-3 flex flex-wrap gap-x-6 lg:my-0 lg:gap-y-2">
               {ui.footer.legalLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="link-underline">
+                  <Link href={link.href} className={tapClasses}>
                     {link.label}
                   </Link>
                 </li>
               ))}
               {analyticsEnabled ? (
                 <li>
-                  <CookiePreferencesButton className="link-underline" />
+                  <CookiePreferencesButton className={tapClasses} />
                 </li>
               ) : null}
             </ul>

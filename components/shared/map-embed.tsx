@@ -52,7 +52,11 @@ export function MapEmbed({ className }: { className?: string }) {
               <Button variant="secondary" size="sm" onClick={() => setLoaded(true)}>
                 {ui.map.load}
               </Button>
-              <ButtonLink href={contact.mapLink} variant="ghost" className="text-small">
+              <ButtonLink
+                href={contact.mapLink}
+                variant="ghost"
+                className="bg-origin-content py-3 text-small"
+              >
                 {ui.ctas.directions}
                 <ButtonArrow />
               </ButtonLink>

@@ -49,7 +49,9 @@ export function Analytics() {
           aria-label={cookieNotice.label}
           className={cn(
             "fixed inset-x-3 z-50 rounded-md border border-border bg-surface p-4 shadow-float sm:p-5",
-            "md:inset-x-auto md:bottom-8 md:left-8 md:w-[400px]",
+            // Desktop: bottom right, above the floating WhatsApp button, so it covers
+            // part of the hero photo rather than the headline, CTAs or stats.
+            "md:inset-x-auto md:right-8 md:bottom-28 md:w-[360px] md:p-4",
             aboveActionBar
               ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom))]"
               : "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]",
