@@ -13,8 +13,9 @@ import { fillTemplate } from "@/lib/utils";
 const { home, stats, ui } = siteConfig;
 
 /**
- * Asymmetric hero: copy on 7 columns, image bleeding to the right viewport
- * edge on desktop. On mobile the order is copy → image → trust strip.
+ * Asymmetric hero: copy on 7 columns, image on 5, both inside the centered
+ * content container so the hero lines up with the header on any screen width.
+ * On mobile the order is copy → image (full-bleed) → trust strip.
  * No entrance animation: the H1 is the LCP element.
  */
 export function Hero() {
@@ -46,15 +47,15 @@ export function Hero() {
           <p className="mt-5 text-small text-muted">{hero.reassurance}</p>
         </div>
 
-        {/* Image: full-bleed on mobile, bleeds right on desktop */}
-        <div className="relative -mx-5 aspect-[4/3] sm:-mx-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:my-10 lg:mr-[calc(-3rem_-_max(0px,(100vw_-_83.5rem)/2))] lg:ml-0 lg:aspect-auto">
+        {/* Image: full-bleed on mobile, inside the container on desktop */}
+        <div className="relative -mx-5 aspect-[4/3] sm:-mx-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:mx-0 lg:my-10 lg:aspect-auto">
           <Image
             src={hero.image.src}
             alt={hero.image.alt}
             fill
             preload
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            className="object-cover lg:rounded-l-md"
+            sizes="(min-width: 1440px) 520px, (min-width: 1024px) 38vw, 100vw"
+            className="object-cover lg:rounded-md"
             style={{ objectPosition: hero.image.focus }}
           />
           {hero.imageCaption ? (

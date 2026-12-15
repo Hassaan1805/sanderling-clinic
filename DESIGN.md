@@ -151,7 +151,7 @@ Headings use weight 400 (display, h1) and 450–500 (h2, h3). We never use bold 
 |---|---|---|
 | `Container` (default) | 1240px | All standard sections |
 | `Container size="narrow"` | 760px | Legal pages, FAQ, long-form service copy |
-| `Container size="wide"` | 1440px | Full-bleed image bands, hero image edge |
+| `Container size="wide"` | 1440px | Full-bleed image bands |
 
 Horizontal padding: **20px** below 640px, **32px** from 640px, **48px** from 1024px.
 
@@ -271,7 +271,7 @@ Motion confirms, it doesn't perform. Built with `motion` (Framer Motion) and wra
 
 ### Signature details (what makes it look designed, not templated)
 - **Numbered index:** services appear as `01–08` rows with hairline rules, the title in `h3` and a short line. The image appears on hover on desktop and inline on mobile.
-- **Asymmetry:** the hero is a 7/5 split with the image bleeding to the right viewport edge. The doctors section is an offset portrait pair with the second portrait dropped 96px.
+- **Asymmetry:** the hero is a 7/5 split, image and copy both inside the centered container so the page stays balanced on wide screens. The doctors section is an offset portrait pair with the second portrait dropped 96px.
 - **Oversized numerals:** the trust strip and stats use Fraunces at `h2` size, separated by hairline rules instead of boxes.
 - **Image treatment:** one consistent warm, slightly desaturated grade, `radius-md`, and portrait-first crops. No circular cut-outs or blob masks.
 - **Captions:** small `muted` captions under key images (for example, "Treatment room 2, natural light") add a sense of a real place.
