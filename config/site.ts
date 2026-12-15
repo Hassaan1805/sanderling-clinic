@@ -144,6 +144,7 @@ export const siteConfig: SiteConfig = {
     logo: {
       text: "Sanderling",
       subtext: "Dental Care",
+      monogram: "S",
     },
   },
 
@@ -163,6 +164,7 @@ export const siteConfig: SiteConfig = {
     ],
     ogImage: images.treatmentRoom,
     locale: "en_AE",
+    priceRange: "AED 350–9,000",
   },
 
   /* ------------------------------------------------------------
@@ -1214,10 +1216,13 @@ export const siteConfig: SiteConfig = {
       ],
     },
     cookieNotice: {
+      label: "Cookie notice",
       message:
         "We use privacy-friendly analytics to understand how our site is used. No advertising cookies.",
+      privacyLink: "Privacy policy",
       accept: "Accept",
       decline: "Decline",
+      manage: "Cookie preferences",
     },
   },
 

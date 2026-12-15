@@ -9,11 +9,13 @@ import { Container } from "@/components/layout/container";
 import { Eyebrow, SectionHeading } from "@/components/layout/heading";
 import { Section } from "@/components/layout/section";
 import { BrandIcon } from "@/components/shared/brand-icons";
+import { JsonLd } from "@/components/shared/json-ld";
 import { Reveal } from "@/components/shared/reveal";
 import { ButtonArrow, ButtonLink } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 import { whatsappHref } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, medicalProcedureSchema } from "@/lib/structured-data";
 import { fillTemplate } from "@/lib/utils";
 
 const { services, servicesPage, ui } = siteConfig;
@@ -238,6 +240,15 @@ export default async function ServicePage({ params }: Props) {
       </Section>
 
       <FinalCta />
+
+      <JsonLd data={medicalProcedureSchema(service)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: siteConfig.clinic.shortName, path: "/" },
+          { name: servicesPage.hero.eyebrow, path: "/services" },
+          { name: service.title, path: `/services/${service.slug}` },
+        ])}
+      />
     </>
   );
 }

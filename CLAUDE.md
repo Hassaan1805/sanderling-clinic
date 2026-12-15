@@ -65,11 +65,12 @@ Route `params` are Promises (`await params`).
 
 ---
 
-## 4. What is built (Stages 1–5 complete and approved)
+## 4. What is built (Stages 1–5 approved; Stage 6 built, awaiting approval)
 
-### Routes (17; all static except the API)
+### Routes (all static except the API)
 `/`, `/services`, `/services/[slug]` ×8 (`dynamicParams = false`), `/about`, `/contact`,
 `/privacy`, `/terms`, custom 404 (`app/not-found.tsx`), `POST /api/book`.
+Stage 6 added: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/icon`, `/apple-icon`.
 
 ### Key files
 ```
@@ -107,9 +108,11 @@ app/api/book/route.ts     Rate limit 5/10min per IP → honeypot (fake success) 
 Home CLS measured 0.004. Exactly one H1 per page. API tested: valid / invalid fields /
 honeypot / bad JSON (400) / rate limit (429). Unknown service slug → 404.
 
-### Env vars (in `.env.example`)
+### Env vars (in `.env.example`, documented in README.md)
 `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL` (defaults to Resend's
-`onboarding@resend.dev` test sender, which only delivers to the Resend account owner).
+`onboarding@resend.dev` test sender, which only delivers to the Resend account owner),
+`NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (turns on analytics + cookie notice),
+`NEXT_PUBLIC_PLAUSIBLE_SRC` (optional self-hosted script URL).
 
 ---
 
@@ -128,7 +131,26 @@ honeypot / bad JSON (400) / rate limit (429). Unknown service slug → 404.
 
 ---
 
-## 6. NEXT: Stage 6 — SEO files, structured data, polish, README
+## 6. Stage 6 — SEO files, structured data, polish, README (DONE, awaiting approval)
+
+What was built (December 2026):
+- `app/sitemap.ts`, `app/robots.ts` (disallow `/api/`), `app/manifest.ts`; `absoluteUrl()` in `lib/seo.ts`.
+- `lib/structured-data.ts`: `dentistSchema()` (site-wide in `app/layout.tsx`),
+  `openingHoursSpecification()`, `breadcrumbSchema()`, `medicalProcedureSchema()` (service pages).
+  `aggregateRating` only when `stats.rating.includeInStructuredData`.
+- Removed the root layout's `canonical: "/"` (it leaked onto the 404); pages set their own.
+- Analytics: `lib/analytics.ts` (env + consent store via `useSyncExternalStore`, sets
+  Plausible's `plausible_ignore` on decline) and `components/shared/analytics.tsx`
+  (`<Analytics>` in layout, `<CookiePreferencesButton>` in footer). Notice sits above
+  the mobile action bar; equal-weight Accept/Decline.
+- Icons: `lib/monogram.tsx` renders `clinic.logo.monogram` in Fraunces (fetched at build,
+  falls back to default font offline) for `app/icon.tsx` (32px) and `app/apple-icon.tsx` (180px).
+- New config fields: `clinic.logo.monogram`, `seo.priceRange`,
+  `legal.cookieNotice.{label, privacyLink, manage}`.
+- `README.md`: setup, env table, rebranding + contrast pairs, Vercel deploy, launch
+  checklist, client photo list, five upgrade ideas, file tree.
+
+Original Stage 6 plan, for reference:
 
 Do these, verify (`npm run build`, `npm run typecheck`, `npm run lint`, browser at 390/1440), self-critique, then present complete files:
 

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { CookiePreferencesButton } from "@/components/shared/analytics";
 import { BrandIcon } from "@/components/shared/brand-icons";
 import { Logo } from "@/components/shared/logo";
 import { OpeningHours } from "@/components/shared/opening-hours";
 import { ButtonArrow, ButtonLink } from "@/components/ui/button";
+import { analyticsEnabled } from "@/lib/analytics";
 import { bookingHref, emailHref, phoneHref, whatsappHref } from "@/lib/links";
 import { fillTemplate } from "@/lib/utils";
 import { Container } from "./container";
@@ -138,7 +140,7 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-6 border-t border-border pt-8 text-small text-muted lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-[60ch]">{legal.disclaimer}</p>
           <div className="flex flex-col gap-3 lg:items-end">
-            <ul className="flex gap-6">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {ui.footer.legalLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="link-underline">
@@ -146,6 +148,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              {analyticsEnabled ? (
+                <li>
+                  <CookiePreferencesButton className="link-underline" />
+                </li>
+              ) : null}
             </ul>
             <p>
               {fillTemplate(ui.footer.copyright, {

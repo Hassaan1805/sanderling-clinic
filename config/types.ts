@@ -104,6 +104,8 @@ export type Clinic = {
     /** Small secondary line under the logo text, e.g. "Dental Care". */
     subtext?: string;
     image?: ImageAsset;
+    /** One or two characters for the browser tab icon and home-screen icon, e.g. "S". */
+    monogram: string;
   };
 };
 
@@ -118,6 +120,8 @@ export type Seo = {
   locale: string;
   /** Twitter/X handle without @, optional. */
   twitterHandle?: string;
+  /** Rough price range for search results, e.g. "AED 350–9,000". Omit to leave out. */
+  priceRange?: string;
 };
 
 /* ---------- Contact & hours ---------- */
@@ -414,7 +418,21 @@ export type Legal = {
   lastUpdatedLabel: string;
   privacy: LegalDocument;
   terms: LegalDocument;
-  cookieNotice: { message: string; accept: string; decline: string };
+  /**
+   * Shown only when analytics is switched on (NEXT_PUBLIC_PLAUSIBLE_DOMAIN).
+   * Analytics loads only after the visitor accepts.
+   */
+  cookieNotice: {
+    /** Accessible name of the notice, e.g. "Cookie notice". */
+    label: string;
+    message: string;
+    /** Link text to the privacy policy. */
+    privacyLink: string;
+    accept: string;
+    decline: string;
+    /** Footer button that reopens the notice so visitors can change their choice. */
+    manage: string;
+  };
 };
 
 export type UiStrings = {

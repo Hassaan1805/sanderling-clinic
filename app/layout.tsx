@@ -3,8 +3,11 @@ import { siteConfig } from "@/config/site";
 import { ActionDock } from "@/components/layout/action-dock";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { Analytics } from "@/components/shared/analytics";
+import { JsonLd } from "@/components/shared/json-ld";
 import { MotionProvider } from "@/components/shared/motion-provider";
 import { fraunces, instrumentSans } from "@/lib/fonts";
+import { dentistSchema } from "@/lib/structured-data";
 import { themeToCssVariables } from "@/lib/theme";
 import "./globals.css";
 
@@ -19,7 +22,8 @@ export const metadata: Metadata = {
   description: seo.description,
   keywords: seo.keywords,
   applicationName: clinic.name,
-  alternates: { canonical: "/" },
+  // No site-wide canonical: each page sets its own via pageMetadata(), and
+  // pages without one (like the 404) should not claim to be the home page.
   openGraph: {
     type: "website",
     siteName: clinic.name,
@@ -68,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             {ui.a11y.skipToContent}
           </a>
+          <Analytics />
           <SiteHeader />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
@@ -75,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
           <ActionDock />
         </MotionProvider>
+        <JsonLd data={dentistSchema()} />
       </body>
     </html>
   );

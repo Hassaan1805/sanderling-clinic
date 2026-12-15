@@ -3,6 +3,17 @@ import { siteConfig } from "@/config/site";
 import type { ImageAsset } from "@/config/types";
 
 /**
+ * Full URL on the production domain (clinic.url).
+ * Absolute URLs (e.g. Unsplash images) are returned unchanged.
+ */
+export function absoluteUrl(pathOrUrl: string) {
+  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
+  const base = siteConfig.clinic.url.replace(/\/+$/, "");
+  if (pathOrUrl === "/") return `${base}/`;
+  return `${base}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
+}
+
+/**
  * Per-page metadata: title (run through the template in layout.tsx),
  * description, canonical URL, Open Graph and Twitter card.
  */
