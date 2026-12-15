@@ -126,7 +126,7 @@ const images = {
 } satisfies Record<string, ImageAsset>;
 
 export const siteConfig: SiteConfig = {
-  demo: true,
+  demo: false,
   locale: "en-AE",
   currency: { code: "AED", display: "AED" },
 
