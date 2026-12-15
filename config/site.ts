@@ -140,7 +140,7 @@ export const siteConfig: SiteConfig = {
     description:
       "Sanderling Dental Care is a small, family-run dental clinic in Jumeirah, Dubai. Three dentists offer general, cosmetic, implant, orthodontic and children's dentistry, with clear pricing and time to talk things through.",
     foundedYear: 2012,
-    url: "https://sanderling-dental.vercel.app",
+    url: "https://sanderling-clinic.vercel.app",
     logo: {
       text: "Sanderling",
       subtext: "Dental Care",
