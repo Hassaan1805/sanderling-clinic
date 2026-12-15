@@ -149,7 +149,7 @@ Headings use weight 400 (display, h1) and 450–500 (h2, h3). We never use bold 
 
 | Container | Max width | Use |
 |---|---|---|
-| `Container` (default) | 1240px | All standard sections |
+| `Container` (default) | 1400px | All standard sections |
 | `Container size="narrow"` | 760px | Legal pages, FAQ, long-form service copy |
 | `Container size="wide"` | 1440px | Full-bleed image bands |
 

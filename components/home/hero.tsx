@@ -54,7 +54,7 @@ export function Hero() {
             alt={hero.image.alt}
             fill
             preload
-            sizes="(min-width: 1440px) 520px, (min-width: 1024px) 38vw, 100vw"
+            sizes="(min-width: 1536px) 600px, (min-width: 1024px) 38vw, 100vw"
             className="object-cover lg:rounded-md"
             style={{ objectPosition: hero.image.focus }}
           />

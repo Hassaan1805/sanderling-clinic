@@ -66,7 +66,7 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Containers: content width + horizontal padding (48px each side on desktop) */
-  --container-content: 83.5rem; /* 1240px content */
+  --container-content: 93.5rem; /* 1400px content */
   --container-narrow: 53.5rem; /* 760px content */
   --container-wide: 96rem; /* 1440px content */
 }
